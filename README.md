@@ -4,7 +4,7 @@ Protótipo acadêmico da Fase 5 de IHC: consulta de débitos de veículo e pagam
 
 ## Protótipo no Proto.io
 
-- [Abrir player do protótipo](https://caiquepires.proto.io/player/index.cfm?id=22109947-a29d-4887-b7e6-1bfb1deb4f2d)
+- [Abrir player do protótipo][(https://pr.to/EB1X0U/)
 - [Abrir projeto no editor (requer acesso à conta)](https://caiquepires.proto.io/editor/index.cfm?id=22109947-a29d-4887-b7e6-1bfb1deb4f2d)
 
 O projeto usa componentes nativos do Proto.io. Há 11 telas: início, consulta, ajuda Renavam, débitos, revisão, Pix aguardando, Pix expirado, confirmação, erro de dados, seleção vazia e ausência de débitos.
