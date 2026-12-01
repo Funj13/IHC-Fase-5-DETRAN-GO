@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protótipo acadêmico DETRAN-GO - consulta de débitos veiculares">
+  <title>DETRAN-GO | Consulta de débitos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="device" aria-live="polite">
+    <header class="topbar">
+      <button class="brand" data-nav="home" aria-label="Ir para o início"><span>DETRAN</span><b>GO</b></button>
+      <span class="prototype-label">Protótipo acadêmico</span>
+    </header>
+
+    <section id="home" class="screen active" aria-labelledby="home-title">
+      <div class="hero-mark" aria-hidden="true"><span>GO</span></div>
+      <p class="eyebrow">SERVIÇOS VEICULARES</p>
+      <h1 id="home-title">Consulte os débitos do seu veículo</h1>
+      <p class="lead">Veja valores pendentes e prepare um pagamento Pix simulado de forma simples e segura.</p>
+      <button class="button primary" data-nav="consult">Consultar débitos do veículo <span aria-hidden="true">→</span></button>
+      <p class="disclaimer">Use somente os dados fictícios disponibilizados para este protótipo.</p>
+    </section>
+
+    <section id="consult" class="screen" aria-labelledby="consult-title">
+      <button class="back" data-nav="home">← Início</button>
+      <p class="eyebrow">CONSULTA DE VEÍCULO</p>
+      <h1 id="consult-title">Informe os dados do veículo</h1>
+      <p class="lead">Preencha a placa e o Renavam para consultar os débitos.</p>
+      <form id="consult-form" novalidate>
+        <label for="plate">Placa</label>
+        <input id="plate" name="plate" autocomplete="off" maxlength="7" placeholder="Ex.: ABC1D23">
+        <label for="renavam">Renavam</label>
+        <input id="renavam" name="renavam" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="11 dígitos">
+        <button type="button" class="link-button" data-nav="help">Onde encontrar o Renavam?</button>
+        <button class="button primary" type="submit">Consultar débitos <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="input-help">Cenários fictícios: ABC1D23 / 12345678901 ou XYZ9Z99 / 10987654321.</p>
+    </section>
+
+    <section id="help" class="screen" aria-labelledby="help-title">
+      <button class="back" data-nav="consult">← Voltar à consulta</button>
+      <p class="eyebrow">AJUDA</p>
+      <h1 id="help-title">Onde encontrar o Renavam?</h1>
+      <p class="lead">No CRLV digital ou impresso, procure o campo “Renavam”. Ele possui 11 dígitos.</p>
+      <div class="document-card" aria-label="Ilustração de documento fictício">
+        <div class="document-header">DOCUMENTO DO VEÍCULO <span>FICTÍCIO</span></div>
+        <div class="document-line short"></div><div class="document-line"></div>
+        <div class="renavam-hint"><small>RENAVAM</small><b>12345678901</b></div>
+        <div class="document-line"></div>
+      </div>
+      <button class="button secondary" data-nav="consult">Entendi, voltar à consulta</button>
+    </section>
+
+    <section id="debts" class="screen" aria-labelledby="debts-title">
+      <button class="back" data-nav="consult">← Corrigir dados</button>
+      <p class="eyebrow">DÉBITOS DO VEÍCULO</p>
+      <h1 id="debts-title">Débitos encontrados</h1>
+      <p id="vehicle-info" class="vehicle-info"></p>
+      <div class="date-chip">Referência: 20/10/2026</div>
+      <div class="debt-list">
+        <label class="debt-card"><input type="checkbox" data-debt="ipva"><span class="checkmark"></span><span class="debt-copy"><b>IPVA 2026</b><small>Vencido em 15/09/2026</small></span><strong>R$ 850,00</strong></label>
+        <label class="debt-card"><input type="checkbox" data-debt="lic"><span class="checkmark"></span><span class="debt-copy"><b>Licenciamento 2026</b><small>A vencer em 30/11/2026</small></span><strong>R$ 168,60</strong></label>
+      </div>
+      <div class="total-panel"><span>Total selecionado</span><b id="selected-total">R$ 0,00</b></div>
+      <button id="review-button" class="button primary">Revisar seleção <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="review" class="screen" aria-labelledby="review-title">
+      <button class="back" data-nav="debts">← Editar seleção</button>
+      <p class="eyebrow">REVISÃO</p>
+      <h1 id="review-title">Confira antes de gerar o Pix</h1>
+      <p class="lead">O pagamento é apenas uma simulação para o teste de usabilidade.</p>
+      <div id="review-items" class="review-items"></div>
+      <div class="total-panel emphasis"><span>Total a pagar</span><b id="review-total">R$ 0,00</b></div>
+      <button id="generate-pix" class="button primary">Gerar código Pix simulado <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="pix" class="screen" aria-labelledby="pix-title">
+      <button class="back" data-nav="review">← Revisar seleção</button>
+      <p class="eyebrow">PAGAMENTO VIA PIX</p>
+      <h1 id="pix-title">Aguardando pagamento</h1>
+      <p class="status pending"><span></span>Nenhum pagamento foi realizado</p>
+      <div class="pix-layout"><div class="fake-qr" aria-label="QR Code ilustrativo"><i></i><i></i><i></i><i></i><i></i></div><p>Use o código abaixo no aplicativo do seu banco.</p></div>
+      <label for="pix-code">Código Pix Copia e Cola</label>
+      <div class="copy-row"><input id="pix-code" readonly value="00020126580014BR.GOV.BCB.PIX0136PROTO-DETRAN-GO-SIMULACAO" aria-label="Código Pix simulado"><button id="copy-pix" class="icon-button" aria-label="Copiar código Pix simulado">⧉</button></div>
+      <p id="copy-feedback" class="feedback" role="status"></p>
+      <div class="total-panel"><span>Valor selecionado</span><b id="pix-total">R$ 0,00</b></div>
+      <div class="moderator" hidden><span>Controles do moderador</span><button id="expire-pix">Expirar</button><button id="confirm-pix">Confirmar</button></div>
+    </section>
+
+    <section id="expired" class="screen center" aria-labelledby="expired-title">
+      <div class="state-icon warning">!</div><p class="eyebrow">CÓDIGO PIX</p>
+      <h1 id="expired-title">Código expirado</h1>
+      <p class="lead">O prazo para este código terminou. Gere um novo código para continuar com a simulação.</p>
+      <button id="regenerate-pix" class="button primary">Gerar novo código simulado</button>
+      <button class="button secondary" data-nav="review">Voltar à revisão</button>
+    </section>
+
+    <section id="confirmed" class="screen center" aria-labelledby="confirmed-title">
+      <div class="state-icon success">✓</div><p class="eyebrow">PAGAMENTO</p>
+      <h1 id="confirmed-title">Pagamento confirmado</h1>
+      <p class="lead">Confirmação simulada pelo ambiente de teste.</p>
+      <div class="receipt"><span>Valor pago</span><b id="confirmation-total">R$ 0,00</b><hr><span id="confirmation-items"></span><small>Protocolo fictício: DGO-2026-000184</small></div>
+      <button class="button primary" data-nav="home">Voltar ao início</button>
+    </section>
+
+    <section id="invalid" class="screen center" aria-labelledby="invalid-title">
+      <div class="state-icon error">×</div><p class="eyebrow">CONSULTA NÃO REALIZADA</p>
+      <h1 id="invalid-title">Confira os dados informados</h1>
+      <p class="lead">A placa ou o Renavam não correspondem aos cenários fictícios deste protótipo.</p>
+      <div class="notice">O Renavam deve ter 11 dígitos.</div>
+      <button class="button primary" data-nav="consult">Corrigir dados</button>
+    </section>
+
+    <section id="no-selection" class="screen center" aria-labelledby="no-selection-title">
+      <div class="state-icon warning">!</div><p class="eyebrow">SELEÇÃO NECESSÁRIA</p>
+      <h1 id="no-selection-title">Selecione um débito</h1>
+      <p class="lead">Escolha ao menos um débito antes de avançar para a revisão.</p>
+      <button class="button primary" data-nav="debts">Voltar aos débitos</button>
+    </section>
+
+    <section id="no-debts" class="screen center" aria-labelledby="no-debts-title">
+      <div class="state-icon success">✓</div><p class="eyebrow">CONSULTA CONCLUÍDA</p>
+      <h1 id="no-debts-title">Não há débitos pendentes</h1>
+      <p class="lead">O veículo fictício consultado não possui IPVA ou licenciamento pendentes.</p>
+      <button class="button primary" data-nav="consult">Consultar outro veículo</button>
+    </section>
+    <footer>Protótipo acadêmico • Dados e pagamento fictícios</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
